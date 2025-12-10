@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Encuesta Cena - Posada 20 Dic</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- Firebase -->
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header class="top">
+    <h1>🎄 Encuesta de Cena - Posada 20 Dic</h1>
+    <p>Propón un platillo y vota por tu favorito. Todos los nombres quedan visibles.</p>
+  </header>
+
+  <main class="container">
+    <section class="card">
+      <h2>1) Proponer platillo</h2>
+      <form id="proposal-form">
+        <input type="text" id="proposer" placeholder="Tu nombre" required />
+        <input type="text" id="dish" placeholder="Nombre del platillo (ej. Pozole rojo)" required />
+        <textarea id="description" placeholder="Descripción / ingredientes (opcional)"></textarea>
+        <button type="submit">Proponer</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <h2>2) Propuestas y votos</h2>
+      <div class="vote-intro">
+        <input type="text" id="voter-name" placeholder="Tu nombre para votar (visible)" />
+        <small>Ingresa tu nombre antes de votar para que quede registrado (evita votos anónimos duplicados).</small>
+      </div>
+      <ul id="proposals-list" class="proposals"></ul>
+    </section>
+
+    <section class="card">
+      <h2>Ganador actual</h2>
+      <div id="winner" class="winner">Aún no hay propuestas.</div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Hecho con ❤️ para la posada. Deploy en GitHub Pages + Firebase Firestore.</p>
+  </footer>
+
+  <script>
+    // Pega aquí tu configuración de Firebase (reemplaza con la tuya)
+    const firebaseConfig = {
+      apiKey: "TU_API_KEY",
+      authDomain: "TU_PROYECTO.firebaseapp.com",
+      projectId: "TU_PROYECTO",
+      storageBucket: "TU_PROYECTO.appspot.com",
+      messagingSenderId: "SENDER_ID",
+      appId: "APP_ID"
+    };
+
+    // Inicializa Firebase y la app principal
+    firebase.initializeApp(firebaseConfig);
+    const db = firebase.firestore();
+  </script>
+
+  <script src="script.js"></script>
+</body>
+</html>
